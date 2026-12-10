@@ -1,29 +1,32 @@
 # FoliageRecovery
-FoliageRecovery is a Paper plugin that restores leaf blocks changed by Aeternum Seasons. It scans existing chunks without generating new terrain, uses saved originals when available, and repairs stray leaves when nearby trunks and canopies support a match. It includes progress checkpoints and rollback journals.
 
-Due to the nature of the plugin (checking every chunk in the world), a recovery run will take a while on larger worlds. My personal Server had ~1.2 million chunks and took around 12 hours for a full run, the time required is dependent on world size, how many trees need to be corrected, and your server. 
+[![Paper 26.3](https://img.shields.io/badge/Paper-26.3-21b8b6)](https://papermc.io/downloads/paper)
+[![Java 21+](https://img.shields.io/badge/Java-21%2B-orange)](https://docs.papermc.io/paper/getting-started/)
+[![Build](https://img.shields.io/github/actions/workflow/status/RokeyDoess/FoliageRecovery/build.yml?branch=main)](https://github.com/RokeyDoess/FoliageRecovery/actions/workflows/build.yml)
+[![GPLv3](https://img.shields.io/badge/License-GPLv3-blue)](LICENSE)
 
-Install the JAR on Paper 26.3 and run `/foliagerecovery recover all` from the server console. That command disables Aeternum Seasons to prevent repainting.
-
-<img width="2560" height="1369" alt="2026-11-23_10 48 06" src="https://github.com/user-attachments/assets/fc5007ae-89f6-4cd1-96ba-d6655f9eb89f" />
-Before/After
+FoliageRecovery restores leaf blocks changed by Aeternum Seasons. It scans existing Paper worlds without generating new terrain, uses recorded originals where available, and recovers stray leaves when nearby trunks and canopies support a match. Runs can resume from checkpoints and have rollback journals.
 
 [Download the latest JAR](https://github.com/RokeyDoess/FoliageRecovery/releases/latest).
 
-`all` selects loaded Overworld-type worlds. Use `/fr recover world_name` for one loaded world. No per-tree approval is required. Recovery and rollback are the only commands that edit blocks.
+A full scan can take hours on large worlds. One run over about 1.2 million chunks took roughly 12 hours. World size, the number of trees to recover, and server performance affect the time.
+
+<img width="2560" height="1369" alt="FoliageRecovery before and after restoring leaf colors" src="https://github.com/user-attachments/assets/fc5007ae-89f6-4cd1-96ba-d6655f9eb89f" />
 
 ## Installation
 
 1. Keep a complete world backup.
 2. Put `FoliageRecovery-0.2.1.jar` in the server's `plugins` directory and start Paper. When upgrading, remove the old JAR and keep `plugins/FoliageRecovery/` intact.
 3. Leave Aeternum installed for the initial run if its live leaf records still need saving. The command disables Aeternum through the server plugin manager, saving its current leaf records, and snapshots that file before importing it.
-4. Run `/fr recover all`. Console commands omit the initial slash.
+4. From the server console, run `fr recover all` for all loaded Overworld-type worlds, or `fr recover world_name` for one loaded world. In game, run the same command with a leading slash.
 
 If Aeternum is already removed, place its `autumn-leaves.dat` in `plugins/FoliageRecovery/` before recovery. If no original-leaf file is available, the command clearly reports that it will use inference alone. A malformed available file stops preparation before recovery block edits begin.
 
 Saving Aeternum's large live leaf map can pause the server. Start during quiet hours. Aeternum remains disabled to prevent repainting. A marker in FoliageRecovery's own folder keeps Aeternum disabled on subsequent starts while this recovery plugin remains installed. After verification, remove Aeternum's JAR before removing FoliageRecovery. Original Aeternum files are preserved.
 
 ## Automatic recovery
+
+Recovery and rollback are the only commands that edit blocks.
 
 - Copies original-leaf data into a run directory and creates a disk index, without retaining the full leaf map in memory.
 - Reads existing Anvil region-file location tables. Every Paper asynchronous chunk request and retry uses `generate=false`. Chunks are held as soon as Paper returns them. A failed center load gets one priority retry.
@@ -104,3 +107,7 @@ mvn verify
 The JAR is produced under `target/`. Tests cover indexing, malformed data, negative coordinates, real poplar/acacia protection, ambiguous ownership, bounded inference, no-generation requests, ticket release, immutable snapshot scanning, full block-state serialization, and committed/interrupted rollback records.
 
 [Paper World API](https://jd.papermc.io/paper/26.3/org/bukkit/World.html) · [ChunkSnapshot API](https://jd.papermc.io/paper/26.3/org/bukkit/ChunkSnapshot.html)
+
+## Project links
+
+[Getting help](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [License](LICENSE)

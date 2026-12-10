@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible problem with FoliageRecovery.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues first. If this could be a security problem, follow the [security policy](https://github.com/RokeyDoess/FoliageRecovery/security/policy).
+  - type: input
+    id: plugin-version
+    attributes:
+      label: FoliageRecovery version
+      description: Enter the version shown on startup or in the plugin JAR name.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Server setup
+      description: Include your Paper build, Java version, Aeternum Seasons version if applicable, and whether you ran preview, recovery, or rollback.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Describe what you saw and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Include the command, affected world, and whether the run was resumed after a restart.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Include relevant console output, the run ID, or a short excerpt from the run report. Remove private information before sharing.
+      render: text
+  - type: textarea
+    id: settings
+    attributes:
+      label: Relevant settings
+      description: Include any relevant changes in config.yml, such as the prefetch or time budget settings. Share a small excerpt with private details removed.
+      render: yaml
